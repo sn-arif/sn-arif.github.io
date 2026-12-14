@@ -152,8 +152,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateInvoiceParties() {
-    const company = demoCompanyInput.value.trim() || PROFILE_CONFIG.demoCompany;
-    const customer = demoCustomerInput.value.trim() || "Sarah Jenkins";
+    const company = demoCompanyInput.value.trim() || "Your Company Name";
+    const customer = demoCustomerInput.value.trim() || "Your Customer";
     invFromCompany.textContent = company;
     jobMetaCustomer.textContent = customer;
     invToCustomer.textContent = customer;
@@ -167,7 +167,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   sendInvoiceBtn.addEventListener("click", () => {
     const total = updateInvoiceTotals();
-    const customer = demoCustomerInput.value.trim() || "Sarah Jenkins";
+    const customer = demoCustomerInput.value.trim() || "Your Customer";
     invBadge.textContent = "Sending...";
     invBadge.classList.remove("paid");
     sendInvoiceBtn.disabled = true;
