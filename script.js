@@ -151,7 +151,10 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (_) {}
   }
 
-  trackDemoEvent("page_visit");
+  if (!sessionStorage.getItem("demo_visit_logged")) {
+    sessionStorage.setItem("demo_visit_logged", "1");
+    trackDemoEvent("page_visit");
+  }
 
   document.querySelectorAll("[data-whatsapp-link]").forEach(el => {
     el.addEventListener("click", () => trackDemoEvent("whatsapp_click"));
@@ -202,12 +205,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   demoCompanyInput.addEventListener("input", updateInvoiceParties);
   demoCustomerInput.addEventListener("input", updateInvoiceParties);
-  demoCompanyInput.addEventListener("blur", () => {
-    if (demoCompanyInput.value.trim()) trackDemoEvent("company_name_typed");
-  });
-  demoCustomerInput.addEventListener("blur", () => {
-    if (demoCustomerInput.value.trim()) trackDemoEvent("customer_name_typed");
-  });
   laborInput.addEventListener("input", updateInvoiceTotals);
   partsInput.addEventListener("input", updateInvoiceTotals);
   includeTax.addEventListener("change", updateInvoiceTotals);
