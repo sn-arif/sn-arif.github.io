@@ -3,7 +3,8 @@ const PROFILE_CONFIG = {
   brandName: "Md Arif Islam",
   whatsappNumber: "8801568293044",
   email: "sn.arif.personal@gmail.com",
-  demoCompany: "Premier Local Services"
+  demoCompany: "Premier Local Services",
+  trackingWebhookUrl: "" // Paste your Google Apps Script Web App URL here
 };
 
 const INDUSTRY_DATA = {
@@ -116,6 +117,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // --- Demo & Visitor Activity Tracker (Google Sheet / Telegram via Apps Script) ---
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlRef = urlParams.get("ref");
+  if (urlRef) {
+    sessionStorage.setItem("demo_client_ref", urlRef.trim());
+  }
+  const clientRef = sessionStorage.getItem("demo_client_ref") || "direct";
+
+  function trackDemoEvent(action, details = {}) {
+    if (!PROFILE_CONFIG.trackingWebhookUrl) return;
+    const companyEl = document.getElementById("demoCompanyInput");
+    const customerEl = document.getElementById("demoCustomerInput");
+    const payload = {
+      timestamp: new Date().toISOString(),
+      ref: clientRef,
+      action,
+      company: companyEl ? companyEl.value.trim() : "",
+      customer: customerEl ? customerEl.value.trim() : "",
+      details,
+      pageUrl: window.location.href,
+      referrer: document.referrer || "",
+      device: /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop"
+    };
+    try {
+      fetch(PROFILE_CONFIG.trackingWebhookUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  trackDemoEvent("page_visit");
+
+  document.querySelectorAll("[data-whatsapp-link]").forEach(el => {
+    el.addEventListener("click", () => trackDemoEvent("whatsapp_click"));
+  });
+
   // Instant Invoice Interactive Preview
   const demoCompanyInput = document.getElementById("demoCompanyInput");
   const demoCustomerInput = document.getElementById("demoCustomerInput");
@@ -161,6 +202,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   demoCompanyInput.addEventListener("input", updateInvoiceParties);
   demoCustomerInput.addEventListener("input", updateInvoiceParties);
+  demoCompanyInput.addEventListener("blur", () => {
+    if (demoCompanyInput.value.trim()) trackDemoEvent("company_name_typed");
+  });
+  demoCustomerInput.addEventListener("blur", () => {
+    if (demoCustomerInput.value.trim()) trackDemoEvent("customer_name_typed");
+  });
   laborInput.addEventListener("input", updateInvoiceTotals);
   partsInput.addEventListener("input", updateInvoiceTotals);
   includeTax.addEventListener("change", updateInvoiceTotals);
@@ -171,6 +218,7 @@ document.addEventListener("DOMContentLoaded", () => {
     invBadge.textContent = "Sending...";
     invBadge.classList.remove("paid");
     sendInvoiceBtn.disabled = true;
+    trackDemoEvent("demo_invoice_sent", { total: total.toFixed(2) });
 
     setTimeout(() => {
       invBadge.textContent = "Sent & Paid";
@@ -198,6 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <p><strong>Phone:</strong> ${phone}</p>
       <p class="status-note sent">Added to ${company}'s schedule and sent to your phone.</p>
     `;
+    trackDemoEvent("demo_booking_submitted", { service, phone, customerName: name });
   });
 
   // Time & Money Saved Calculator
