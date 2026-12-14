@@ -4,7 +4,7 @@ const PROFILE_CONFIG = {
   whatsappNumber: "8801568293044",
   email: "sn.arif.personal@gmail.com",
   demoCompany: "Premier Local Services",
-  trackingWebhookUrl: "https://script.google.com/macros/s/AKfycbx85FEifvHFENCZ4Kqe1xuQyFaXbbRiTYuar_Q5-j4TjVvg-6vP2Qv975ni8sgufjPB/exec"
+  trackingWebhookUrl: "https://script.google.com/macros/s/AKfycbzS1cfeUmCjCqm8RnTVEf-7fBekbtrSL0nXEQCKcnG6dyd_ew7b4U8wPy6VSFWWmuS61A/exec"
 };
 
 const INDUSTRY_DATA = {
