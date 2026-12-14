@@ -117,6 +117,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Instant Invoice Interactive Preview
+  const demoCompanyInput = document.getElementById("demoCompanyInput");
+  const demoCustomerInput = document.getElementById("demoCustomerInput");
+  const jobMetaCustomer = document.getElementById("jobMetaCustomer");
+  const invFromCompany = document.getElementById("invFromCompany");
+  const invToCustomer = document.getElementById("invToCustomer");
   const laborInput = document.getElementById("laborAmount");
   const partsInput = document.getElementById("partsAmount");
   const includeTax = document.getElementById("includeTax");
@@ -146,12 +151,23 @@ document.addEventListener("DOMContentLoaded", () => {
     return total;
   }
 
+  function updateInvoiceParties() {
+    const company = demoCompanyInput.value.trim() || PROFILE_CONFIG.demoCompany;
+    const customer = demoCustomerInput.value.trim() || "Sarah Jenkins";
+    invFromCompany.textContent = company;
+    jobMetaCustomer.textContent = customer;
+    invToCustomer.textContent = customer;
+  }
+
+  demoCompanyInput.addEventListener("input", updateInvoiceParties);
+  demoCustomerInput.addEventListener("input", updateInvoiceParties);
   laborInput.addEventListener("input", updateInvoiceTotals);
   partsInput.addEventListener("input", updateInvoiceTotals);
   includeTax.addEventListener("change", updateInvoiceTotals);
 
   sendInvoiceBtn.addEventListener("click", () => {
     const total = updateInvoiceTotals();
+    const customer = demoCustomerInput.value.trim() || "Sarah Jenkins";
     invBadge.textContent = "Sending...";
     invBadge.classList.remove("paid");
     sendInvoiceBtn.disabled = true;
@@ -159,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       invBadge.textContent = "Sent & Paid";
       invBadge.classList.add("paid");
-      invoiceStatus.textContent = `Invoice ($${total.toFixed(2)}) sent to Sarah Jenkins by SMS and email.`;
+      invoiceStatus.textContent = `Invoice ($${total.toFixed(2)}) sent to ${customer} by SMS and email.`;
       invoiceStatus.classList.add("sent");
       sendInvoiceBtn.disabled = false;
     }, 400);
@@ -170,15 +186,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const bookingOutput = document.getElementById("bookingOutput");
   bookingForm.addEventListener("submit", e => {
     e.preventDefault();
+    const company = demoCompanyInput.value.trim() || PROFILE_CONFIG.demoCompany;
     const name = document.getElementById("custName").value.trim();
     const service = document.getElementById("custService").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
     bookingOutput.innerHTML = `
       <p><strong>New Callback Request</strong></p>
+      <p><strong>Company:</strong> ${company}</p>
       <p><strong>Customer:</strong> ${name}</p>
       <p><strong>Service:</strong> ${service}</p>
       <p><strong>Phone:</strong> ${phone}</p>
-      <p class="status-note sent">Added to today's schedule and sent to your phone.</p>
+      <p class="status-note sent">Added to ${company}'s schedule and sent to your phone.</p>
     `;
   });
 

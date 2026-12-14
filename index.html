@@ -269,11 +269,21 @@
               <span class="demo-label">Technician Phone View</span>
               <h4>Job #1042: Emergency Drain Clearing</h4>
               <div class="job-meta">
-                <div><strong>Customer:</strong> Sarah Jenkins</div>
+                <div><strong>Customer:</strong> <span id="jobMetaCustomer">Sarah Jenkins</span></div>
                 <div><strong>Address:</strong> 742 Maple Drive</div>
                 <div><strong>Note:</strong> Side gate code 4481. Call 15 mins prior.</div>
               </div>
               <div class="invoice-controls">
+                <div class="line-item-inputs">
+                  <div>
+                    <label for="demoCompanyInput">Your Company Name</label>
+                    <input id="demoCompanyInput" type="text" value="Premier Local Services" placeholder="e.g. Knight's Plumbing" />
+                  </div>
+                  <div>
+                    <label for="demoCustomerInput">Customer Name</label>
+                    <input id="demoCustomerInput" type="text" value="Sarah Jenkins" placeholder="e.g. Sarah Jenkins" />
+                  </div>
+                </div>
                 <div class="line-item-inputs">
                   <div>
                     <label for="laborAmount">Labor &amp; Service ($)</label>
@@ -304,11 +314,11 @@
               <div class="inv-meta-grid">
                 <div>
                   <small>From</small>
-                  <strong data-config="demoCompany">Premier Local Services</strong>
+                  <strong id="invFromCompany" data-config="demoCompany">Premier Local Services</strong>
                 </div>
                 <div>
                   <small>Bill To</small>
-                  <strong>Sarah Jenkins</strong>
+                  <strong id="invToCustomer">Sarah Jenkins</strong>
                   <span>742 Maple Drive</span>
                 </div>
               </div>
