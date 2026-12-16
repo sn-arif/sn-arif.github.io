@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KHLZJQ4J6T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KHLZJQ4J6T');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direct Hotel Booking &amp; Manager Demo — Md Arif Islam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: #0b192c; background: #f8fafc; line-height: 1.55; }
+    .demo-banner { background: #0b192c; color: #fff; text-align: center; padding: 9px 16px; font-size: 0.82rem; }
+    .demo-banner a { color: #5eead4; font-weight: 700; text-decoration: none; margin-left: 8px; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 0; position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo { font-weight: 800; font-size: 1.15rem; color: #0b192c; }
+    .zero-fee-pill { background: #dcfce7; color: #166534; font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .wa-btn { background: #16a34a; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+
+    .top-setup { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px 20px; margin: 20px 0 18px; display: grid; gap: 12px; box-shadow: 0 4px 16px rgba(11,25,44,0.04); }
+    .setup-top-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .demo-only-note { font-size: 0.78rem; font-weight: 700; color: #0f4c81; background: #eff6ff; padding: 5px 11px; border-radius: 8px; display: inline-block; }
+    .private-banner { background: #0b192c; color: #fff; border-radius: 12px; padding: 11px 16px; margin-bottom: 16px; font-size: 0.84rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .private-banner span { color: #94a3b8; font-size: 0.8rem; }
+    .setup-input { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .setup-input label { font-size: 0.84rem; font-weight: 700; color: #334155; }
+    .setup-input input { padding: 9px 13px; border: 1px solid #cbd5e1; border-radius: 9px; font-family: inherit; font-size: 0.92rem; min-width: 240px; }
+
+    .view-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .view-tab { border: 1px solid #cbd5e1; background: #fff; color: #334155; padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 0.86rem; cursor: pointer; font-family: inherit; }
+    .view-tab.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+
+    .panel { display: none; padding-bottom: 56px; }
+    .panel.active { display: block; }
+
+    .guest-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: start; }
+    .rooms-col { display: grid; gap: 16px; }
+    .room-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 220px 1fr; transition: border-color .15s, box-shadow .15s; box-shadow: 0 4px 16px rgba(11,25,44,0.04); }
+    .room-card.selected { border: 2px solid #0f4c81; background: #f8fbff; }
+    .room-card.unavailable { opacity: 0.65; background: #f8fafc; }
+    .room-img-wrap { position: relative; min-height: 190px; background: #e2e8f0; }
+    .room-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .room-img-tag { position: absolute; top: 10px; left: 10px; background: rgba(11,25,44,0.78); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .room-body { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .room-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .room-info h3 { font-size: 1.08rem; margin-bottom: 4px; }
+    .room-specs { font-size: 0.8rem; color: #475569; font-weight: 600; margin-bottom: 6px; }
+    .room-info p { font-size: 0.84rem; color: #475569; }
+    .amenities { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .amen-pill { font-size: 0.72rem; font-weight: 600; background: #f1f5f9; color: #334155; padding: 3px 8px; border-radius: 6px; }
+    .room-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid #f1f5f9; }
+    .room-status { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .room-status.avail { background: #dcfce7; color: #166534; }
+    .room-status.booked { background: #fee2e2; color: #b91c1c; }
+    .room-price { text-align: right; }
+    .room-price strong { font-size: 1.25rem; color: #0f4c81; }
+    .room-price span { font-size: 0.76rem; color: #64748b; display: block; }
+    .room-btns { display: flex; gap: 8px; align-items: center; }
+    .details-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 700; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+    .details-btn:hover { background: #f1f5f9; }
+    .select-btn { padding: 7px 14px; border-radius: 8px; border: 1px solid #0f4c81; background: #fff; color: #0f4c81; font-weight: 700; font-size: 0.8rem; cursor: pointer; font-family: inherit; }
+    .room-card.selected .select-btn { background: #0f4c81; color: #fff; }
+    .select-btn:disabled { border-color: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
+
+    /* Room Details Modal */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(11,25,44,0.55); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 18px; width: min(620px, 100%); max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.25); }
+    .modal-img { width: 100%; height: 240px; object-fit: cover; display: block; }
+    .modal-body { padding: 20px 22px; display: grid; gap: 12px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal-close { border: 1px solid #cbd5e1; background: #fff; width: 32px; height: 32px; border-radius: 8px; font-size: 1.1rem; cursor: pointer; font-weight: 700; }
+    .modal-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.86rem; color: #334155; background: #f8fafc; padding: 12px; border-radius: 10px; }
+
+    .booking-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px; box-shadow: 0 10px 28px rgba(11,25,44,0.05); display: grid; gap: 12px; }
+    .booking-box h2 { font-size: 1.15rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .field input, .field select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 9px; font-family: inherit; font-size: 0.9rem; background: #fff; }
+
+    .summary-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: grid; gap: 6px; font-size: 0.88rem; }
+    .addons-box { display: grid; gap: 6px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+    .addon-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.83rem; cursor: pointer; }
+    .addon-row span { display: flex; align-items: center; gap: 7px; font-weight: 600; color: #334155; }
+    .addon-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: #0f4c81; }
+    .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pay-opt { border: 1px solid #cbd5e1; border-radius: 9px; padding: 9px 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 7px; background: #fff; color: #334155; }
+    .pay-opt.active { border-color: #0f4c81; background: #eff6ff; color: #0f4c81; }
+    .pay-opt input { width: auto; accent-color: #0f4c81; }
+    .card-demo-box { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 9px; padding: 10px; display: grid; gap: 8px; font-size: 0.8rem; }
+    .card-demo-box input { padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 7px; font-family: inherit; font-size: 0.84rem; background: #fff; }
+    .pay-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; display: inline-block; margin-top: 3px; }
+    .pay-badge.paid { background: #dcfce7; color: #166534; }
+    .pay-badge.due { background: #fef3c7; color: #92400e; }
+    .roi-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; align-items: center; }
+    .slider-wrap { display: grid; gap: 14px; }
+    .slider-item label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+    .slider-item input[type="range"] { width: 100%; accent-color: #0f4c81; }
+    .roi-results { display: grid; gap: 10px; }
+    .roi-stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .roi-stat.loss { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .roi-stat.win { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+    .roi-stat strong { font-size: 1.25rem; }
+    .sum-line { display: flex; justify-content: space-between; }
+    .sum-line.save { color: #15803d; font-weight: 700; }
+    .sum-line.total { border-top: 1px solid #cbd5e1; padding-top: 7px; margin-top: 3px; font-size: 1rem; font-weight: 800; color: #0b192c; }
+    .confirm-btn { background: #0f4c81; color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; cursor: pointer; font-family: inherit; }
+    .confirm-btn:hover { background: #0c3d68; }
+    .booking-alert { display: none; background: #dcfce7; border: 1px solid #86efac; color: #14532d; padding: 12px; border-radius: 10px; font-size: 0.85rem; }
+
+    /* Owner Manager */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .kpi-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 18px; }
+    .kpi-card span { font-size: 0.8rem; color: #64748b; font-weight: 600; }
+    .kpi-card strong { display: block; font-size: 1.55rem; margin-top: 4px; color: #0b192c; }
+    .kpi-card.green strong { color: #15803d; }
+
+    .mgr-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; margin-bottom: 18px; }
+    .mgr-card h3 { font-size: 1rem; margin-bottom: 12px; }
+    .avail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .avail-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .toggle-pill { border: none; padding: 6px 11px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; cursor: pointer; font-family: inherit; }
+    .toggle-pill.avail { background: #dcfce7; color: #166534; }
+    .toggle-pill.booked { background: #fee2e2; color: #b91c1c; }
+
+    .bk-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    .bk-table th, .bk-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; }
+    .bk-table th { color: #64748b; font-size: 0.76rem; text-transform: uppercase; }
+    .st-badge { font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-block; }
+    .st-Pending { background: #fef3c7; color: #92400e; }
+    .st-Confirmed { background: #dcfce7; color: #166534; }
+    .st-Checked-in { background: #dbeafe; color: #1e40af; }
+    .st-Cancelled { background: #fee2e2; color: #b91c1c; }
+    .mini-act { border: 1px solid #cbd5e1; background: #fff; padding: 4px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 600; cursor: pointer; margin-right: 4px; font-family: inherit; }
+    .mini-act:hover { background: #f1f5f9; }
+
+    @media (max-width: 860px) {
+      .guest-grid, .kpi-grid, .avail-grid, .room-card, .roi-grid { grid-template-columns: 1fr; }
+      .bk-table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    Direct Hotel Booking &amp; Manager Demo by Md Arif Islam — <a href="../index.html">&larr; Back to Portfolio</a>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand-wrap">
+        <div class="logo" id="hotelBrandName">Your Hotel Name</div>
+        <span class="zero-fee-pill">0% Commission Direct Booking</span>
+      </div>
+      <a class="wa-btn" href="https://wa.me/8801568293044?text=Hi%20Arif%2C%20I%20tested%20the%20Hotel%20Direct%20Booking%20demo%20and%20want%20one%20for%20my%20property." target="_blank" rel="noopener noreferrer">
+        Get This For Your Property
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-setup">
+      <div class="setup-top-row">
+        <div class="setup-input">
+          <label for="hotelNameInput">Test with your property name:</label>
+          <input type="text" id="hotelNameInput" placeholder="Type your hotel / guest house name..." />
+        </div>
+        <span class="demo-only-note">Demo Switcher (Only for this preview — on your live site, guests only see View 1)</span>
+      </div>
+      <div class="view-tabs">
+        <button class="view-tab active" data-view="guest">1. Public Guest Website (What Guests See)</button>
+        <button class="view-tab" data-view="owner">2. Private Owner Admin (<span id="mgrCount">2</span>) 🔒</button>
+        <button class="view-tab" data-view="roi">3. Owner Savings Calculator 🔒</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: GUEST DIRECT BOOKING -->
+    <section class="panel active" id="view-guest">
+      <div class="guest-grid">
+        <div class="rooms-col" id="roomsList"></div>
+
+        <form class="booking-box" id="directBookingForm">
+          <h2>Book Direct &amp; Save</h2>
+          <div class="field">
+            <label for="roomSelect">Selected Room</label>
+            <select id="roomSelect"></select>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="checkIn">Check-in</label>
+              <input type="date" id="checkIn" required />
+            </div>
+            <div class="field">
+              <label for="checkOut">Check-out</label>
+              <input type="date" id="checkOut" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="adultsCount">Adults</label>
+              <select id="adultsCount">
+                <option value="1">1 Adult</option>
+                <option value="2" selected>2 Adults</option>
+                <option value="3">3 Adults</option>
+                <option value="4">4 Adults</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="childrenCount">Children</label>
+              <select id="childrenCount">
+                <option value="0" selected>0 Children</option>
+                <option value="1">1 Child</option>
+                <option value="2">2 Children</option>
+                <option value="3">3 Children</option>
+              </select>
+            </div>
+          </div>
+          <div id="capacityWarn" style="display:none;background:#fef3c7;color:#92400e;font-size:0.8rem;font-weight:600;padding:8px 10px;border-radius:8px;"></div>
+          <div class="form-row">
+            <div class="field">
+              <label for="guestName">Guest Name</label>
+              <input type="text" id="guestName" placeholder="e.g. David Carter" required />
+            </div>
+            <div class="field">
+              <label for="guestPhone">WhatsApp / Phone</label>
+              <input type="text" id="guestPhone" placeholder="+44 7700 900123" required />
+            </div>
+          </div>
+
+          <div class="addons-box">
+            <div style="font-size:0.78rem;font-weight:700;color:#475569;margin-bottom:2px;">Optional Direct Extras (100% Revenue to Property)</div>
+            <label class="addon-row">
+              <span><input type="checkbox" class="addon-chk" data-label="Airport Pickup" value="35" /> Airport Pickup</span>
+              <strong>+$35</strong>
+            </label>
+            <label class="addon-row">
+              <span><input type="checkbox" class="addon-chk" data-label="Early Check-in (11 AM)" value="25" /> Early Check-in (11 AM)</span>
+              <strong>+$25</strong>
+            </label>
+            <label class="addon-row">
+              <span><input type="checkbox" class="addon-chk" data-label="Late Checkout (3 PM)" value="25" /> Late Checkout (3 PM)</span>
+              <strong>+$25</strong>
+            </label>
+          </div>
+
+          <div class="summary-box">
+            <div class="sum-line"><span id="sumNightsLabel">2 nights × $165</span><strong id="sumSubtotal">$330.00</strong></div>
+            <div class="sum-line" id="sumAddonsRow" style="display:none;"><span>Direct Extras</span><strong id="sumAddons">$0.00</strong></div>
+            <div class="sum-line"><span>OTA / Platform Fee</span><strong>$0.00 (Direct)</strong></div>
+            <div class="sum-line save"><span>Commission Saved vs Booking.com (18%)</span><span id="sumSaved">$59.40</span></div>
+            <div class="sum-line total"><span>Total Due at Property</span><span id="sumTotal">$330.00</span></div>
+          </div>
+
+          <div class="field">
+            <label>Payment Method</label>
+            <div class="pay-options">
+              <label class="pay-opt active" id="payOptOnline">
+                <input type="radio" name="payMethod" value="online" checked />
+                Pay Online (Card)
+              </label>
+              <label class="pay-opt" id="payOptProperty">
+                <input type="radio" name="payMethod" value="property" />
+                Pay at Property
+              </label>
+            </div>
+          </div>
+
+          <div class="card-demo-box" id="cardDemoBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="color:#0f4c81;">Stripe / Card Checkout Preview</strong>
+              <span style="color:#64748b;font-size:0.74rem;">Demo Mode (No real charge)</span>
+            </div>
+            <input type="text" value="4242 •••• •••• 4242" aria-label="Demo Card Number" />
+            <div class="form-row">
+              <input type="text" value="12 / 28" aria-label="Expiry" />
+              <input type="text" value="424" aria-label="CVC" />
+            </div>
+          </div>
+
+          <button type="submit" class="confirm-btn" id="confirmBookingBtn">Pay $330.00 &amp; Confirm (0% Fee)</button>
+          <div class="booking-alert" id="bookingAlert"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: OWNER BOOKING MANAGER -->
+    <section class="panel" id="view-owner">
+      <div class="private-banner">
+        <strong>🔒 Private Owner &amp; Manager Admin</strong>
+        <span>Password-protected on your live site — guests never see this screen.</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Active Direct Bookings</span>
+          <strong id="kpiBookings">2</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Direct Booking Revenue</span>
+          <strong id="kpiRevenue">$660.00</strong>
+        </div>
+        <div class="kpi-card green">
+          <span>OTA Commission Saved (18%)</span>
+          <strong id="kpiSaved">$118.80</strong>
+        </div>
+      </div>
+
+      <div class="mgr-card">
+        <h3>Room Availability Control (Syncs Instantly with Guest Page)</h3>
+        <div class="avail-grid" id="availGrid"></div>
+      </div>
+
+      <div class="mgr-card">
+        <h3>Direct Bookings &amp; Guest Schedule</h3>
+        <table class="bk-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Guest</th>
+              <th>Room</th>
+              <th>Dates</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Quick Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: COMMISSION & REVENUE CALCULATOR -->
+    <section class="panel" id="view-roi">
+      <div class="private-banner">
+        <strong>🔒 Private Owner ROI Estimate</strong>
+        <span>Internal calculator for property owners only — hidden from guests.</span>
+      </div>
+      <div class="mgr-card">
+        <h3 style="font-size:1.15rem;margin-bottom:6px;">How Much Are Booking.com / Expedia Fees Costing Your Property?</h3>
+        <p style="font-size:0.88rem;color:#475569;margin-bottom:18px;">Adjust the sliders to match your property's monthly numbers.</p>
+        <div class="roi-grid">
+          <div class="slider-wrap">
+            <div class="slider-item">
+              <label><span>Monthly OTA Bookings</span><span id="roiBkVal">30 bookings</span></label>
+              <input type="range" id="roiBookings" min="5" max="150" step="5" value="30" />
+            </div>
+            <div class="slider-item">
+              <label><span>Average Booking Value ($)</span><span id="roiAvgVal">$250</span></label>
+              <input type="range" id="roiAvg" min="80" max="1000" step="10" value="250" />
+            </div>
+            <div class="slider-item">
+              <label><span>OTA Commission Rate (%)</span><span id="roiRateVal">18%</span></label>
+              <input type="range" id="roiRate" min="12" max="25" step="1" value="18" />
+            </div>
+          </div>
+          <div class="roi-results">
+            <div class="roi-stat loss">
+              <span>Lost to OTA Fees Every Month</span>
+              <strong id="roiMonthlyLoss">$1,350/mo</strong>
+            </div>
+            <div class="roi-stat loss">
+              <span>Lost to OTA Fees Every Year</span>
+              <strong id="roiYearlyLoss">$16,200/yr</strong>
+            </div>
+            <div class="roi-stat win">
+              <span>Saved by Shifting 50% to Direct</span>
+              <strong id="roiHalfSaved">+$8,100/yr</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INVOICE RECEIPT MODAL -->
+  <div class="modal-backdrop" id="invoiceModal">
+    <div class="modal-card" style="width:min(520px,100%);">
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <span style="font-size:0.75rem;font-weight:700;color:#15803d;text-transform:uppercase;">0% Commission Direct Receipt</span>
+            <h2 id="invModalTitle" style="font-size:1.2rem;">Invoice #BK-1041</h2>
+          </div>
+          <button class="modal-close" onclick="closeInvoiceModal()">&times;</button>
+        </div>
+        <div id="invModalContent" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;font-size:0.88rem;display:grid;gap:6px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+          <button class="details-btn" onclick="window.print()">Print / Save PDF</button>
+          <a id="invWaGuestBtn" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer" style="border-radius:8px;padding:8px 14px;font-size:0.82rem;">Send Confirmation via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROOM DETAILS MODAL -->
+  <div class="modal-backdrop" id="roomModal">
+    <div class="modal-card">
+      <img id="modalImg" class="modal-img" src="" alt="Room Photo" />
+      <div class="modal-body">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitle" style="font-size:1.25rem;">Room Name</h2>
+            <div id="modalSpecs" style="font-size:0.85rem;color:#475569;font-weight:600;margin-top:2px;"></div>
+          </div>
+          <button class="modal-close" onclick="closeRoomModal()">&times;</button>
+        </div>
+        <p id="modalDesc" style="font-size:0.9rem;color:#334155;"></p>
+        <div class="modal-list" id="modalAmenities"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:6px;">
+          <div>
+            <strong id="modalPrice" style="font-size:1.3rem;color:#0f4c81;">$165</strong>
+            <span style="font-size:0.8rem;color:#64748b;"> / night • Free cancellation 24h prior</span>
+          </div>
+          <button class="confirm-btn" id="modalBookBtn" style="padding:10px 18px;">Select &amp; Book This Room</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzS1cfeUmCjCqm8RnTVEf-7fBekbtrSL0nXEQCKcnG6dyd_ew7b4U8wPy6VSFWWmuS61A/exec";
+    const params = new URLSearchParams(window.location.search);
+    const refParam = params.get("ref") || "direct";
+    const hotelParam = params.get("hotel") || "";
+
+    const rooms = [
+      {
+        id: "std",
+        name: "Standard Queen Room",
+        size: "28 m²",
+        bed: "1 Queen Bed",
+        maxGuests: 2,
+        guests: "Up to 2 Guests",
+        view: "City View",
+        img: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80",
+        desc: "Bright, quiet room ideal for solo travelers and couples. Includes workspace, rain shower, and daily housekeeping.",
+        amenities: ["Free High-Speed Wi-Fi", "Breakfast Included", "Smart TV", "Air Conditioning", "Coffee & Tea Maker", "24/7 Front Desk"],
+        price: 110,
+        available: true
+      },
+      {
+        id: "dlx",
+        name: "Deluxe King Suite",
+        size: "42 m²",
+        bed: "1 King Bed",
+        maxGuests: 3,
+        guests: "Up to 3 Guests",
+        view: "Private Balcony",
+        img: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
+        desc: "Spacious corner suite with a private balcony, lounge seating, bathtub, and complimentary late checkout until 2 PM.",
+        amenities: ["Private Balcony", "Free Wi-Fi", "Breakfast Included", "Late Checkout (2 PM)", "Mini Bar & Espresso", "Soaking Bathtub"],
+        price: 165,
+        available: true
+      },
+      {
+        id: "fam",
+        name: "Executive Family Villa",
+        size: "68 m²",
+        bed: "2 Bedrooms (King + Twin)",
+        maxGuests: 5,
+        guests: "Up to 5 Guests",
+        view: "Pool & Garden View",
+        img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+        desc: "Full 2-bedroom suite with a kitchenette, dining area, and complimentary one-way airport pickup for longer stays.",
+        amenities: ["2 Separate Bedrooms", "Full Kitchenette", "Airport Pickup Included", "Breakfast for 4", "Private Terrace", "Free Parking"],
+        price: 240,
+        available: true
+      }
+    ];
+
+    let bookings = [
+      { id: "BK-1041", guest: "Emma Watson", phone: "+44 7700 900210", party: "2 Adults", room: "Deluxe King Suite", dates: "2 nights", total: 330, paidOnline: true, status: "Confirmed" },
+      { id: "BK-1042", guest: "Omar Al-Mansoor", phone: "+971 50 441 8821", party: "1 Adult, 1 Child", room: "Standard Queen Room", dates: "3 nights", total: 330, paidOnline: false, status: "Pending" }
+    ];
+
+    let selectedRoomId = "dlx";
+
+    const hotelNameInput = document.getElementById("hotelNameInput");
+    const hotelBrandName = document.getElementById("hotelBrandName");
+    if (hotelParam) {
+      hotelNameInput.value = hotelParam;
+      hotelBrandName.textContent = hotelParam;
+    }
+
+    hotelNameInput.addEventListener("input", () => {
+      hotelBrandName.textContent = hotelNameInput.value.trim() || "Your Hotel Name";
+    });
+
+    function trackHotelEvent(action, details = {}) {
+      if (!WEBHOOK_URL) return;
+      fetch(WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          timestamp: new Date().toISOString(),
+          ref: refParam,
+          action,
+          company: hotelNameInput.value.trim() || hotelParam || "",
+          customer: details.guest || "",
+          details,
+          pageUrl: window.location.href,
+          device: /Mobi|Android/i.test(navigator.userAgent) ? "Mobile" : "Desktop"
+        }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    if (!sessionStorage.getItem("hotel_demo_visit")) {
+      sessionStorage.setItem("hotel_demo_visit", "1");
+      trackHotelEvent("hotel_demo_visit");
+    }
+
+    // Default dates (tomorrow -> +2 days)
+    const d1 = new Date(); d1.setDate(d1.getDate() + 1);
+    const d2 = new Date(); d2.setDate(d2.getDate() + 3);
+    document.getElementById("checkIn").value = d1.toISOString().slice(0, 10);
+    document.getElementById("checkOut").value = d2.toISOString().slice(0, 10);
+
+    function getNights() {
+      const a = new Date(document.getElementById("checkIn").value);
+      const b = new Date(document.getElementById("checkOut").value);
+      const diff = Math.round((b - a) / (1000 * 60 * 60 * 24));
+      return diff > 0 ? diff : 1;
+    }
+
+    function renderRooms() {
+      const list = document.getElementById("roomsList");
+      const select = document.getElementById("roomSelect");
+      const availGrid = document.getElementById("availGrid");
+
+      list.innerHTML = rooms.map(r => `
+        <div class="room-card ${r.id === selectedRoomId ? 'selected' : ''} ${!r.available ? 'unavailable' : ''}">
+          <div class="room-img-wrap">
+            <img src="${r.img}" alt="${r.name}" loading="lazy" />
+            <span class="room-img-tag">${r.size} • ${r.view}</span>
+          </div>
+          <div class="room-body">
+            <div class="room-top">
+              <div class="room-info">
+                <h3>${r.name}</h3>
+                <div class="room-specs">${r.bed} • ${r.guests}</div>
+                <p>${r.desc}</p>
+                <div class="amenities">
+                  ${r.amenities.slice(0, 4).map(a => `<span class="amen-pill">${a}</span>`).join("")}
+                </div>
+              </div>
+              <div class="room-price">
+                <strong>$${r.price}</strong>
+                <span>/ night</span>
+              </div>
+            </div>
+            <div class="room-bottom">
+              <span class="room-status ${r.available ? 'avail' : 'booked'}">${r.available ? 'Available' : 'Currently Booked'}</span>
+              <div class="room-btns">
+                <button type="button" class="details-btn" onclick="openRoomModal('${r.id}')">View Details</button>
+                <button type="button" class="select-btn" ${!r.available ? 'disabled' : ''} onclick="selectRoom('${r.id}')">
+                  ${r.id === selectedRoomId ? 'Selected ✓' : (r.available ? 'Select Room' : 'Unavailable')}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      select.innerHTML = rooms.map(r => `<option value="${r.id}" ${!r.available ? 'disabled' : ''} ${r.id === selectedRoomId ? 'selected' : ''}>${r.name} ($${r.price}/night)${!r.available ? ' - Booked' : ''}</option>`).join("");
+
+      availGrid.innerHTML = rooms.map(r => `
+        <div class="avail-item">
+          <strong style="font-size:0.86rem;">${r.name}</strong>
+          <button type="button" class="toggle-pill ${r.available ? 'avail' : 'booked'}" onclick="toggleRoom('${r.id}')">
+            ${r.available ? 'Available' : 'Booked'}
+          </button>
+        </div>
+      `).join("");
+
+      updateSummary();
+    }
+
+    function selectRoom(id) {
+      selectedRoomId = id;
+      renderRooms();
+    }
+
+    function openRoomModal(id) {
+      const r = rooms.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("modalImg").src = r.img;
+      document.getElementById("modalTitle").textContent = r.name;
+      document.getElementById("modalSpecs").textContent = `${r.size} • ${r.bed} • ${r.guests} • ${r.view}`;
+      document.getElementById("modalDesc").textContent = r.desc;
+      document.getElementById("modalPrice").textContent = `$${r.price}`;
+      document.getElementById("modalAmenities").innerHTML = r.amenities.map(a => `<div>✓ ${a}</div>`).join("");
+      const btn = document.getElementById("modalBookBtn");
+      btn.disabled = !r.available;
+      btn.textContent = r.available ? `Select & Book ($${r.price}/night)` : "Currently Booked";
+      btn.onclick = () => {
+        selectRoom(r.id);
+        closeRoomModal();
+        document.getElementById("guestName").focus();
+      };
+      document.getElementById("roomModal").classList.add("open");
+    }
+
+    function closeRoomModal() {
+      document.getElementById("roomModal").classList.remove("open");
+    }
+
+    document.getElementById("roomModal").addEventListener("click", e => {
+      if (e.target.id === "roomModal") closeRoomModal();
+    });
+
+    function toggleRoom(id) {
+      const r = rooms.find(x => x.id === id);
+      r.available = !r.available;
+      if (!r.available && selectedRoomId === id) {
+        const next = rooms.find(x => x.available);
+        if (next) selectedRoomId = next.id;
+      }
+      renderRooms();
+    }
+
+    function getAddons() {
+      const checked = Array.from(document.querySelectorAll(".addon-chk:checked"));
+      const total = checked.reduce((s, el) => s + (parseFloat(el.value) || 0), 0);
+      const labels = checked.map(el => el.dataset.label);
+      return { total, labels };
+    }
+
+    function updateSummary() {
+      const room = rooms.find(x => x.id === selectedRoomId) || rooms[0];
+      const nights = getNights();
+      const roomSubtotal = nights * room.price;
+      const addons = getAddons();
+      const total = roomSubtotal + addons.total;
+      const saved = total * 0.18;
+      const adults = parseInt(document.getElementById("adultsCount").value, 10) || 1;
+      const children = parseInt(document.getElementById("childrenCount").value, 10) || 0;
+      const totalGuests = adults + children;
+      const warn = document.getElementById("capacityWarn");
+      if (totalGuests > room.maxGuests) {
+        warn.style.display = "block";
+        warn.textContent = `${room.name} fits up to ${room.maxGuests} guests (${totalGuests} selected). Consider a larger room.`;
+      } else {
+        warn.style.display = "none";
+      }
+      document.getElementById("sumNightsLabel").textContent = `${nights} night${nights > 1 ? 's' : ''} × $${room.price}`;
+      document.getElementById("sumSubtotal").textContent = `$${roomSubtotal.toFixed(2)}`;
+      const addonsRow = document.getElementById("sumAddonsRow");
+      if (addons.total > 0) {
+        addonsRow.style.display = "flex";
+        document.getElementById("sumAddons").textContent = `$${addons.total.toFixed(2)}`;
+      } else {
+        addonsRow.style.display = "none";
+      }
+      document.getElementById("sumSaved").textContent = `$${saved.toFixed(2)}`;
+      document.getElementById("sumTotal").textContent = `$${total.toFixed(2)}`;
+      const isOnline = document.querySelector('input[name="payMethod"]:checked')?.value === "online";
+      document.getElementById("confirmBookingBtn").textContent = isOnline
+        ? `Pay $${total.toFixed(2)} & Confirm (0% Fee)`
+        : `Confirm Direct Booking (Pay at Property)`;
+    }
+
+    document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        const isOnline = radio.value === "online";
+        document.getElementById("payOptOnline").classList.toggle("active", isOnline);
+        document.getElementById("payOptProperty").classList.toggle("active", !isOnline);
+        document.getElementById("cardDemoBox").style.display = isOnline ? "grid" : "none";
+        updateSummary();
+      });
+    });
+
+    document.getElementById("roomSelect").addEventListener("change", e => {
+      selectedRoomId = e.target.value;
+      renderRooms();
+    });
+    document.getElementById("checkIn").addEventListener("change", updateSummary);
+    document.getElementById("checkOut").addEventListener("change", updateSummary);
+    document.getElementById("adultsCount").addEventListener("change", updateSummary);
+    document.getElementById("childrenCount").addEventListener("change", updateSummary);
+    document.querySelectorAll(".addon-chk").forEach(el => el.addEventListener("change", updateSummary));
+
+    function renderBookings() {
+      const active = bookings.filter(b => b.status !== "Cancelled");
+      const rev = active.reduce((s, b) => s + b.total, 0);
+      const saved = rev * 0.18;
+      document.getElementById("mgrCount").textContent = active.length;
+      document.getElementById("kpiBookings").textContent = active.length;
+      document.getElementById("kpiRevenue").textContent = `$${rev.toFixed(2)}`;
+      document.getElementById("kpiSaved").textContent = `$${saved.toFixed(2)}`;
+
+      document.getElementById("bookingsTbody").innerHTML = bookings.map(b => `
+        <tr>
+          <td><strong>${b.id}</strong></td>
+          <td>${b.guest}<br/><small style="color:#64748b">${b.phone} • ${b.party || '2 Adults'}</small></td>
+          <td>${b.room}</td>
+          <td>${b.dates}</td>
+          <td><strong>$${b.total}</strong><br/><span class="pay-badge ${b.paidOnline ? 'paid' : 'due'}">${b.paidOnline ? 'Paid Online ✓' : 'Pay at Property'}</span></td>
+          <td><span class="st-badge st-${b.status}">${b.status}</span></td>
+          <td>
+            <button class="mini-act" onclick="setStatus('${b.id}','Confirmed')">Confirm</button>
+            <button class="mini-act" onclick="setStatus('${b.id}','Checked-in')">Check-in</button>
+            <button class="mini-act" onclick="setStatus('${b.id}','Cancelled')">Cancel</button>
+            <button class="mini-act" onclick="openInvoiceModal('${b.id}')" style="border-color:#0f4c81;color:#0f4c81;">Invoice</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function setStatus(id, status) {
+      const b = bookings.find(x => x.id === id);
+      if (b) b.status = status;
+      renderBookings();
+    }
+
+    document.getElementById("directBookingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const room = rooms.find(x => x.id === selectedRoomId);
+      if (!room || !room.available) return;
+      const nights = getNights();
+      const addons = getAddons();
+      const total = nights * room.price + addons.total;
+      const guest = document.getElementById("guestName").value.trim();
+      const phone = document.getElementById("guestPhone").value.trim();
+      const adults = parseInt(document.getElementById("adultsCount").value, 10) || 1;
+      const children = parseInt(document.getElementById("childrenCount").value, 10) || 0;
+      const party = `${adults} Adult${adults > 1 ? 's' : ''}${children > 0 ? `, ${children} Child${children > 1 ? 'ren' : ''}` : ''}`;
+      const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "online";
+      const paidOnline = payMethod === "online";
+      const id = "BK-" + (1041 + bookings.length);
+
+      bookings.unshift({ id, guest, phone, party, room: room.name, dates: `${nights} night${nights > 1 ? 's' : ''}`, addons: addons.labels.join(", "), total, paidOnline, status: "Confirmed" });
+      renderBookings();
+
+      const hotel = hotelNameInput.value.trim() || "Your Hotel";
+      const alertBox = document.getElementById("bookingAlert");
+      alertBox.style.display = "block";
+      alertBox.innerHTML = `<strong>Booking #${id} Confirmed!</strong> ${guest} (${party}) booked <strong>${room.name}</strong> ($${total} — ${paidOnline ? 'Paid Online ✓' : 'Pay at Property'}). <a href="#" onclick="openInvoiceModal('${id}');return false;" style="color:#0f4c81;font-weight:700;margin-left:6px;">View Invoice &rarr;</a>`;
+
+      trackHotelEvent("hotel_direct_booking", { guest, party, room: room.name, total, paidOnline });
+    });
+
+    document.querySelectorAll(".view-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".view-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("view-" + btn.dataset.view).classList.add("active");
+      });
+    });
+
+    function openInvoiceModal(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      const hotel = hotelNameInput.value.trim() || "Your Hotel Name";
+      document.getElementById("invModalTitle").textContent = `Invoice #${b.id}`;
+      document.getElementById("invModalContent").innerHTML = `
+        <div><strong>Property:</strong> ${hotel}</div>
+        <div><strong>Guest:</strong> ${b.guest} (${b.party || '2 Adults'})</div>
+        <div><strong>Phone:</strong> ${b.phone}</div>
+        <div><strong>Room:</strong> ${b.room} (${b.dates})</div>
+        ${b.addons ? `<div><strong>Direct Extras:</strong> ${b.addons}</div>` : ''}
+        <div><strong>Platform / OTA Fee:</strong> $0.00 (Direct Booking)</div>
+        <div><strong>Payment Status:</strong> ${b.paidOnline ? 'Paid Online via Card ✓' : 'Due at Property (Check-in)'}</div>
+        <div style="border-top:1px solid #cbd5e1;padding-top:6px;margin-top:4px;font-size:1rem;"><strong>Total${b.paidOnline ? ' Paid' : ' Due'}: $${b.total}</strong></div>
+      `;
+      const waDigits = (b.phone || "").replace(/[^0-9]/g, "");
+      const waText = encodeURIComponent(`Hi ${b.guest}, your direct booking #${b.id} at ${hotel} (${b.room}, ${b.dates}) is confirmed! Total due at property: $${b.total} (0% booking fee).`);
+      document.getElementById("invWaGuestBtn").href = waDigits ? `https://wa.me/${waDigits}?text=${waText}` : `https://wa.me/?text=${waText}`;
+      document.getElementById("invoiceModal").classList.add("open");
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById("invoiceModal").classList.remove("open");
+    }
+
+    document.getElementById("invoiceModal").addEventListener("click", e => {
+      if (e.target.id === "invoiceModal") closeInvoiceModal();
+    });
+
+    function updateRoi() {
+      const bk = parseInt(document.getElementById("roiBookings").value, 10) || 30;
+      const avg = parseInt(document.getElementById("roiAvg").value, 10) || 250;
+      const rate = parseInt(document.getElementById("roiRate").value, 10) || 18;
+      const moLoss = Math.round(bk * avg * (rate / 100));
+      const yrLoss = moLoss * 12;
+      const halfSaved = Math.round(yrLoss * 0.5);
+      document.getElementById("roiBkVal").textContent = `${bk} bookings`;
+      document.getElementById("roiAvgVal").textContent = `$${avg}`;
+      document.getElementById("roiRateVal").textContent = `${rate}%`;
+      document.getElementById("roiMonthlyLoss").textContent = `$${moLoss.toLocaleString()}/mo`;
+      document.getElementById("roiYearlyLoss").textContent = `$${yrLoss.toLocaleString()}/yr`;
+      document.getElementById("roiHalfSaved").textContent = `+$${halfSaved.toLocaleString()}/yr`;
+    }
+
+    ["roiBookings", "roiAvg", "roiRate"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateRoi);
+    });
+    updateRoi();
+
+    renderRooms();
+    renderBookings();
+  </script>
+</body>
+</html>

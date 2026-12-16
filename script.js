@@ -35,6 +35,13 @@ const INDUSTRY_DATA = {
     desc: "In fast-moving markets like Dubai, the US, and the UK, clients expect quick answers on WhatsApp and clear booking confirmations without back-and-forth.",
     before: "Slow manual replies, spreadsheet conflicts, and lost inquiries after business hours.",
     after: "Clear online availability and instant WhatsApp or email booking alerts straight to your team."
+  },
+  hotel: {
+    tag: "Hotels & Guest Houses",
+    title: "Stop losing 15–20% of every booking to OTA commissions",
+    desc: "When guests find your property on Google, they shouldn't have to book through Booking.com or Expedia. Give them a 0% fee direct booking site you fully control.",
+    before: "Paying 15–20% per stay to booking platforms, slow WhatsApp replies at night, and manual room spreadsheets.",
+    after: "A 0% commission direct booking website with live room availability, instant invoices, and a private owner manager."
   }
 };
 
