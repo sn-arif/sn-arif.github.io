@@ -110,6 +110,38 @@
     .roi-stat.loss { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
     .roi-stat.win { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
     .roi-stat strong { font-size: 1.25rem; }
+
+    /* Mockup & Features Showcase */
+    .showcase-sec { margin-top: 26px; padding-top: 34px; border-top: 1px solid #e2e8f0; padding-bottom: 56px; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 26px; }
+    .sec-eyebrow { display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #0f4c81; background: #eff6ff; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; }
+    .sec-head h2 { font-size: 1.55rem; margin-bottom: 6px; }
+    .sec-head p { font-size: 0.92rem; color: #475569; }
+
+    .mockup-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 22px; align-items: stretch; margin-bottom: 26px; }
+    .browser-mock { background: #0f172a; border-radius: 16px; padding: 14px; color: #fff; box-shadow: 0 18px 40px rgba(11,25,44,0.14); display: flex; flex-direction: column; gap: 12px; }
+    .browser-bar { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #475569; }
+    .url-pill { margin-left: 8px; background: #1e293b; color: #94a3b8; font-size: 0.74rem; padding: 4px 12px; border-radius: 999px; flex: 1; }
+    .mock-screen { background: #fff; color: #0b192c; border-radius: 10px; padding: 16px; flex: 1; display: grid; gap: 10px; }
+    .mock-hero { background: linear-gradient(135deg, #0f4c81, #0b192c); color: #fff; border-radius: 10px; padding: 16px; }
+    .mock-hero small { color: #5eead4; font-weight: 700; font-size: 0.72rem; text-transform: uppercase; }
+    .mock-hero h4 { font-size: 1.1rem; margin: 4px 0; }
+    .mock-hero p { font-size: 0.78rem; color: #cbd5e1; }
+    .mock-mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mock-mini { border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px; font-size: 0.75rem; }
+    .mock-mini strong { display: block; color: #0f4c81; font-size: 0.85rem; }
+
+    .phone-mock { background: #0b192c; border-radius: 24px; padding: 16px; color: #fff; border: 4px solid #334155; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .phone-notif { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px; font-size: 0.8rem; display: grid; gap: 4px; }
+    .phone-notif strong { color: #5eead4; font-size: 0.82rem; }
+
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; display: grid; gap: 6px; }
+    .feat-card span { font-size: 0.74rem; font-weight: 800; color: #0f4c81; text-transform: uppercase; }
+    .feat-card h4 { font-size: 0.98rem; }
+    .feat-card p { font-size: 0.83rem; color: #475569; }
+    .cta-strip { margin-top: 24px; background: #0b192c; color: #fff; border-radius: 16px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .sum-line { display: flex; justify-content: space-between; }
     .sum-line.save { color: #15803d; font-weight: 700; }
     .sum-line.total { border-top: 1px solid #cbd5e1; padding-top: 7px; margin-top: 3px; font-size: 1rem; font-weight: 800; color: #0b192c; }
@@ -144,7 +176,7 @@
     .mini-act:hover { background: #f1f5f9; }
 
     @media (max-width: 860px) {
-      .guest-grid, .kpi-grid, .avail-grid, .room-card, .roi-grid { grid-template-columns: 1fr; }
+      .guest-grid, .kpi-grid, .avail-grid, .room-card, .roi-grid, .mockup-grid, .feat-grid, .mock-mini-cards { grid-template-columns: 1fr; }
       .bk-table { display: block; overflow-x: auto; }
     }
   </style>
@@ -377,6 +409,95 @@
         </div>
       </div>
     </section>
+
+    <!-- DESIGN MOCKUPS & INCLUDED FEATURES -->
+    <section class="showcase-sec">
+      <div class="sec-head">
+        <span class="sec-eyebrow">What Your Property Gets</span>
+        <h2>Custom Design, Live Mockup &amp; Everything Included</h2>
+        <p>Every system is tailored to your property's branding, room types, and local currency—ready to take direct bookings on desktop and mobile.</p>
+      </div>
+
+      <div class="mockup-grid">
+        <div class="browser-mock">
+          <div class="browser-bar">
+            <span class="dot" style="background:#ef4444"></span>
+            <span class="dot" style="background:#f59e0b"></span>
+            <span class="dot" style="background:#22c55e"></span>
+            <div class="url-pill" id="mockUrlPill">https://yourhotel.com — Direct Booking</div>
+          </div>
+          <div class="mock-screen">
+            <div class="mock-hero">
+              <small>0% OTA Commission • Official Website</small>
+              <h4 id="mockHotelTitle">Your Hotel Name</h4>
+              <p>Mobile-first homepage with instant room availability, photo gallery, and 30-second card or pay-at-property checkout.</p>
+            </div>
+            <div class="mock-mini-cards">
+              <div class="mock-mini"><strong>30-Sec Checkout</strong>Card, Apple Pay, or Pay on Arrival</div>
+              <div class="mock-mini"><strong>Live Availability</strong>Syncs with Owner Admin automatically</div>
+              <div class="mock-mini"><strong>Google &amp; SEO Ready</strong>Capture local &amp; tourist searches</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-mock">
+          <div style="font-size:0.78rem;color:#94a3b8;font-weight:700;text-align:center;">Owner Mobile Alerts (Instant)</div>
+          <div class="phone-notif">
+            <strong>New Direct Booking #BK-1043</strong>
+            <div>Deluxe King Suite • 3 Nights</div>
+            <div style="color:#cbd5e1;">Paid Online: $495.00 (Saved $89.10 OTA fee)</div>
+          </div>
+          <div class="phone-notif">
+            <strong>Auto Guest Confirmation Sent</strong>
+            <div style="color:#cbd5e1;">Branded PDF Invoice + Check-in map sent via WhatsApp &amp; Email.</div>
+          </div>
+          <div style="font-size:0.76rem;color:#64748b;text-align:center;">Zero missed inquiries • No double-bookings</div>
+        </div>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card">
+          <span>01 • Design &amp; Branding</span>
+          <h4>Custom Property Website</h4>
+          <p>Matched to your hotel's logo, colors, room photos, and story—built to convert Google &amp; Instagram visitors directly.</p>
+        </div>
+        <div class="feat-card">
+          <span>02 • Direct Payments</span>
+          <h4>Stripe / Card + Pay at Property</h4>
+          <p>Accept online deposits or full card payments straight to your bank account with 0% third-party booking commissions.</p>
+        </div>
+        <div class="feat-card">
+          <span>03 • Owner Control</span>
+          <h4>Private Booking &amp; Room Manager</h4>
+          <p>Password-protected admin to toggle room availability, update prices, confirm stays, and prevent double-bookings.</p>
+        </div>
+        <div class="feat-card">
+          <span>04 • Automation</span>
+          <h4>Instant Invoices &amp; WhatsApp</h4>
+          <p>Guests receive an itemized receipt and check-in instructions immediately—saving your front desk hours every week.</p>
+        </div>
+        <div class="feat-card">
+          <span>05 • Growth &amp; Tracking</span>
+          <h4>GA4, Pixel &amp; Ad Tracking</h4>
+          <p>Full analytics and conversion tracking setup so you know exactly which Google or Instagram ads bring real bookings.</p>
+        </div>
+        <div class="feat-card">
+          <span>06 • Repeat Guests</span>
+          <h4>Google Review Automation</h4>
+          <p>Automatically follow up after checkout with a 1-tap Google Review link and a direct re-booking discount code.</p>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <h3 style="font-size:1.15rem;margin-bottom:4px;">Want a free custom design mockup for <span id="ctaHotelName">your property</span>?</h3>
+          <p style="font-size:0.86rem;color:#cbd5e1;">I'll build a tailored sample with your real rooms &amp; photos before you pay anything.</p>
+        </div>
+        <a class="wa-btn" href="https://wa.me/8801568293044?text=Hi%20Arif%2C%20I%20saw%20the%20Hotel%20Direct%20Booking%20demo%20and%20would%20like%20a%20free%20custom%20mockup%20for%20my%20property." target="_blank" rel="noopener noreferrer" style="padding:11px 20px;font-size:0.9rem;">
+          Request Free Custom Mockup &rarr;
+        </a>
+      </div>
+    </section>
   </main>
 
   <!-- INVOICE RECEIPT MODAL -->
@@ -487,10 +608,19 @@
     if (hotelParam) {
       hotelNameInput.value = hotelParam;
       hotelBrandName.textContent = hotelParam;
+      document.getElementById("mockHotelTitle").textContent = hotelParam;
+      document.getElementById("ctaHotelName").textContent = hotelParam;
+      document.getElementById("mockUrlPill").textContent = `https://${hotelParam.toLowerCase().replace(/[^a-z0-9]+/g, "")}.com — Direct Booking`;
     }
 
     hotelNameInput.addEventListener("input", () => {
-      hotelBrandName.textContent = hotelNameInput.value.trim() || "Your Hotel Name";
+      const hName = hotelNameInput.value.trim() || "Your Hotel Name";
+      hotelBrandName.textContent = hName;
+      document.getElementById("mockHotelTitle").textContent = hName;
+      document.getElementById("ctaHotelName").textContent = hotelNameInput.value.trim() || "your property";
+      document.getElementById("mockUrlPill").textContent = hotelNameInput.value.trim()
+        ? `https://${hName.toLowerCase().replace(/[^a-z0-9]+/g, "")}.com — Direct Booking`
+        : "https://yourhotel.com — Direct Booking";
     });
 
     function trackHotelEvent(action, details = {}) {
